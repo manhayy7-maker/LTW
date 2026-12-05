@@ -1,13 +1,14 @@
+
 plugins {
     id 'com.android.application'
 }
 
 android {
-    namespace 'git.artdeell.gl4eswrapper'
-    compileSdk 33
+    namespace 'git.artdeell.ltwrenderer'
+    compileSdk 34
 
     defaultConfig {
-        applicationId "git.artdeell.gl4eswrapper"
+        applicationId "git.artdeell.ltwrenderer"
         minSdk 21
         targetSdk 33
         versionCode 1
@@ -17,17 +18,30 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.debug
+
+            resValue "string", "app_name", "LTW Renderer"
+
+            manifestPlaceholders = [
+                des: "LTW Renderer",
+                renderer: "LTW:libltw.so:libltw.so",
+                pojavEnv: "LIBGL_ES=3:POJAV_RENDERER=opengles3_ltw"
+            ]
         }
     }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging true
+        }
     }
 }
 
 dependencies {
     implementation project(path: ':ltw')
 }
-
